@@ -1,5 +1,7 @@
+std::env::args().skip(1);
+
 fn main() {
-    println!("Hello, world!");
+
 }
 
 
