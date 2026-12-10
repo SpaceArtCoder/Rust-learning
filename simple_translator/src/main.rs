@@ -8,9 +8,12 @@ struct ResponseData {
     translated_text : String,
 }
 
+#[derive(Deserialize)]
+struct ApiResponse {
+    #[serde(rename = "responseData")]
+    response_data: ResponseData,
+}
 
 fn main() {
 
 }
-
-
