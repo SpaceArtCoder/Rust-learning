@@ -26,7 +26,36 @@ fn translate(text: &str, source: &str, target: &str) -> Result<String, Box<dyn E
 
 }
 
+fn parse_args() -> Result<(String, String, String), &'static str> {
+    let args: Vec<String> = env::args().skip(1).collect();
+    let mut from = "en".to_string();
+    let mut to = "ru".to_string();
+    let mut words = Vec::new();
 
+    let mut i = 0;
+    while i < args.len() {
+        match args[i].as_str() {
+            "--from" => {
+                i += 1;
+                from = args.get(i).ok_or("Missing value after --from")?.clone();
+            }
+            "--to" => {
+                i += 1;
+                to = args.get(i).ok_or("Missing value after --to")?.clone();
+            }
+            arg if arg.starts_with('-') => return Err("Unknown flag"),
+            _ => words.push(args[i].clone()),
+        }
+        i += 1;
+    }
+
+    if words.is_empty() {
+        return Err("Usage: rust-translate [--from en] [--to ru] <text to translate>");
+    }
+
+    Ok((from, to, words.join(" ")))
+
+}
 
 
 fn main() {
