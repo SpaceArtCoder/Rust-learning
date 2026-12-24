@@ -54,7 +54,6 @@ fn parse_args() -> Result<(String, String, String), &'static str> {
     }
 
     Ok((from, to, words.join(" ")))
-
 }
 
 
