@@ -92,6 +92,11 @@ fn main() {
         Text(String),
     }
 
-    
+    let row = vec![
+        SpreadSheetCell::Int(3),
+        SpreadSheetCell::Float(10.12),
+        SpreadSheetCell::Text(String::from("blue")),
+    ];
+
 
 }
