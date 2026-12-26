@@ -86,7 +86,7 @@ fn main() {
     */
 
 
-    enum SpreadSheetCell {
+    enum SpreadSheetCell {                                                 // Перечисление, которое является отличным решением для определения нескольких типов в векторе
         Int(i32),
         Float(f64),
         Text(String),
