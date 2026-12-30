@@ -104,7 +104,12 @@ fn main() {
     // Стандартная библиотека также включает в себя ряд других строковых типов, та­ких как OsString, OsStr, CString и CStr
     
 
-    let mut s = String::new();
+    let mut s = String::new();        // Создание пустого экземпляра типа String
 
+    let data = "начальное содержимое";
 
+    let s = data.to_string();
+
+    // Непосредственно на литерале:
+    let s = "начальное содержимое".to_string();
 }
