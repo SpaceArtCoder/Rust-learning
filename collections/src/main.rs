@@ -104,7 +104,7 @@ fn main() {
     // Стандартная библиотека также включает в себя ряд других строковых типов, та­ких как OsString, OsStr, CString и CStr
     
 
-    
+    let mut s = String::new();
 
 
 }
